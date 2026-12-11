@@ -7,6 +7,8 @@ description: "Manage a field sales team in Claude: find leads, propose assignmen
 
 This skill belongs to the unified TerriTool plugin. For the authenticated user's own book, leads, route and visits, use the field-sales skill. For team rosters, assigning leads to reps, routes for a selected rep and team performance, use the managers skill. Apply only the selected workflow's identity rules. If the target scope is unclear, ask whether the task is for the user's own book or their team before making scoped tool calls. A request for team work never grants manager permissions. Only the managers skill resolves reps, through list_team; respect server access restrictions. If manager tools are unavailable or access is denied, explain the limitation and offer the user's own-book workflow. Never guess a salesperson ID or switch scopes to bypass a denial. Do not create duplicate lead searches or repeat writes when switching workflows.
 
+Step-by-step workflow skills ship in this plugin: territool-get-started (first run, plan and credits), territool-find-leads, territool-find-contacts, territool-build-list, territool-build-route, territool-log-activity and territool-prospect (all of them in one flow). When a request matches one, follow it; this skill's identity and scope rules still apply.
+
 # TerriTool managers skill
 
 Use the connected tool catalog and authenticated permissions. If a tool or argument is missing, explain the mismatch and ask the user to reconnect TerriTool; continue supported tasks. Never bypass access controls.
@@ -29,7 +31,7 @@ Who = business type. find_ai_leads with territories, sell_description, radius_mi
 Pins come back in that call (company_list). For an existing search_id: call resume_ai_lead_search only while in_progress is true; otherwise call get_ai_lead_search to retrieve the existing results.
 One hunt at a time per manager, including hunts for different reps. Do not start another find_ai_leads while the current hunt is running. A new hunt replaces the previous hunt, including completed results that have not been saved. Before starting a new hunt, save the results the user wants to keep using the confirmation flow below, or explain that the unsaved results will be lost and wait for explicit permission to discard them. Saving only some results does not authorize discarding the remainder. Once all results are saved or the user explicitly discards the remainder, a new requested hunt is allowed, even though an old search_id remains in the chat.
 owner_user_id is the manager (hunt storage). assignment_target is the destination rep — read that name and email aloud.
-Never add_company for AI hunt hits. Plot company_list or geojson in an Artifact.
+Never add_company for AI hunt hits. The chat already shows the map for find leads, and List View / Map View for a route or a list. Do not draw another map, artifact, or canvas, and do not open a new tab or window.
 
 ## 2. Optional refine (Claude in Chrome)
 
@@ -55,12 +57,15 @@ Ask start company, end company, and route name. If they skip, omit start/end (MC
 create_route publishes (not Draft) and returns route_url — give that link.
 create_route_from_list same: ask then publish.
 Saved accounts → search_companies (typos ok). Whole team: omit salesperson_id. One rep: pass salesperson_id.
+Update an existing route → view_route first, then update_route with route_id, salesperson_id, plus add_company_ids and/or remove_company_ids (that rep's saved company ids). Optional new_name, start_company_id, end_company_id, or company_order (full stop order; skips re-optimizing). It republishes and returns route_url.
+Update a list → view_list first, then update_list with list_id, salesperson_id, plus add_company_ids and/or remove_company_ids, or new_name to rename it. Removing never deletes a company.
+Update an activity → view_activities, then edit_activity with id, note, note_type, date, and time. New one → add_activity.
 
 ## 5. Default dashboard
 
 On "dashboard", "board", or "how is my team": get_team_dashboard (period week unless they say month or quarter), get_team_activity, list_team. Optional get_team_territories for coverage. Never invent numbers.
 Claude: HTML Artifact using the default board (KPIs, leaderboard, feed) — same six KPIs as /manager/dashboard: Companies Added, Marked as Visited, Activity, Contacts Added, Routes Created, Lists Created (kpis.companies / visited / notes / contacts / routes / lists). Leaderboard: rank, name, visited, activity, companies, contacts, routes, lists, SPR (score), vs. avg.
-MCP has no assigned territory-polygon map. Do not fake zones. Optional: plot hunt geojson pins if this chat has a hunt.
+MCP has no assigned territory-polygon map. Do not fake zones. Do not draw another map; the chat card already shows the hunt.
 
 ## Credits and contacts
 
@@ -70,7 +75,7 @@ Named person they already know → add_contact (free). Discover people → find_
 ## Other MCPs
 
 TerriTool is the system of record for companies, credits, and routes.
-Maps/calendar only after TerriTool returns geojson or route_url. Do not hunt leads in a generic web search (optional refine of an existing hunt is the only browser pass). Do not email/text from another plugin instead of add_contact.
+Do not open a separate map. Find leads, routes, and lists already show in this chat. Do not hunt leads in a generic web search (optional refine of an existing hunt is the only browser pass). Do not email/text from another plugin instead of add_contact.
 
 ## Honesty
 

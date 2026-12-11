@@ -11,7 +11,7 @@ Use the connected TerriTool tools only. Do not pass salesperson_id or call list_
 3. Save → `get_credits`, then `save_ai_leads` preview, wait for yes, then `confirm_all` + `confirm_token`. One credit per lead.
 4. Route only if they asked → `create_route` or `create_route_from_list` (both publish). Share `route_url`.
 5. On the street → `get_active_route`, `next_waypoint`, `mark_visited`, `add_activity`, `add_note`.
-6. People they already know → `add_contact` (free). Discover → `find_contacts` per company. One call runs FullEnrich, then Claude (the secondary database) on its own — never ask first, never stop after FullEnrich. `find_contacts_bulk` is FullEnrich counts only; follow up every 0 or `needs_claude_count` row with `find_contacts` before saying there are no contacts. Then `buy_contacts` only after quoting credits.
+6. People they already know → `add_contact` (free). Discover → `find_contacts` per company. One call runs FullEnrich (the primary provider), then the secondary public-information lookup on its own — never ask first, never stop after FullEnrich. `find_contacts_bulk` is FullEnrich counts only; follow up every 0 or `needs_claude_count` row with `find_contacts` before saying there are no contacts. Then `buy_contacts` only after quoting credits.
 7. Change a route → `view_route`, then `update_route` with `add_company_ids` / `remove_company_ids` (or `company_order` for a fixed order, `new_name` to rename). Change a list → `view_list`, then `update_list` with `add_company_ids` / `remove_company_ids` or `new_name`. Change an activity → `view_activities`, then `edit_activity`.
 
 Walked into a new place → `add_company`, not `save_ai_leads`.

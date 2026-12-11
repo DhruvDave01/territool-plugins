@@ -1,8 +1,8 @@
 # TerriTool managers — workflow reference
 
-Reference for the managers skill. 
+Upload this file into the **Manager** Claude Project (**Context → + → Upload from device**)
 
-Connect `https://app.territool.com/ai/mcp` with the manager’s own TerriTool login. Default dashboard: a Claude Artifact built from [the bundled template](dashboard-template.md).
+Connect `https://app.territool.com/ai/mcp` with the manager’s own TerriTool login. Default dashboard: a Claude Artifact of team totals and the activity feed.
 
 TerriTool is the system of record. Use connected TerriTool tools; do not use shell, raw SQL, or substitute API calls. Discover tool schemas before using them. Never invent successful writes, rep identities, company IDs, route URLs, or dashboard data.
 
@@ -50,4 +50,4 @@ To change an existing route, `view_route` then `update_route` with that rep's `s
 
 Six KPIs in order: Companies Added, Marked as Visited, Activity Updates, Contacts Added, Routes Created, Lists Created.
 
-Claude: build an HTML Artifact from the bundled dashboard template (references/dashboard-template.md), filled with the live snapshot (KPIs, leaderboard with rank, name, visited, activity, companies, contacts, routes, lists, score, vs. avg). Do not load sample numbers unless they ask for a demo. Ask to refresh for current figures.
+Claude: build an HTML Artifact with one tile per KPI (team totals for the period) and the team activity feed below, filled with the live snapshot. Team totals only, with no per-person figures. Do not use sample numbers unless they ask for a demo. Ask to refresh for current figures.

@@ -1,11 +1,11 @@
 ---
 name: territool-claude-managers
-description: "Manage a field sales team in Claude: find leads, propose assignments, publish requested rep routes and report team performance as an Artifact. Use for managers, not individual reps."
+description: "Manage a field sales team in Claude: find leads, propose assignments, publish requested rep routes and report team totals as an Artifact. Use for managers, not individual reps."
 ---
 
 ## Select the workflow
 
-This skill belongs to the unified TerriTool plugin. For the authenticated user's own book, leads, route and visits, use the field-sales skill. For team rosters, assigning leads to reps, routes for a selected rep and team performance, use the managers skill. Apply only the selected workflow's identity rules. If the target scope is unclear, ask whether the task is for the user's own book or their team before making scoped tool calls. A request for team work never grants manager permissions. Only the managers skill resolves reps, through list_team; respect server access restrictions. If manager tools are unavailable or access is denied, explain the limitation and offer the user's own-book workflow. Never guess a salesperson ID or switch scopes to bypass a denial. Do not create duplicate lead searches or repeat writes when switching workflows.
+This skill belongs to the unified TerriTool plugin. For the authenticated user's own book, leads, route and visits, use the field-sales skill. For team rosters, assigning leads to reps, routes for a selected rep and team totals, use the managers skill. Apply only the selected workflow's identity rules. If the target scope is unclear, ask whether the task is for the user's own book or their team before making scoped tool calls. A request for team work never grants manager permissions. Only the managers skill resolves reps, through list_team; respect server access restrictions. If manager tools are unavailable or access is denied, explain the limitation and offer the user's own-book workflow. Never guess a salesperson ID or switch scopes to bypass a denial. Do not create duplicate lead searches or repeat writes when switching workflows.
 
 Step-by-step workflow skills ship in this plugin: territool-get-started (first run, plan and credits), territool-find-leads, territool-find-contacts, territool-build-list, territool-build-route, territool-log-activity and territool-prospect (all of them in one flow). When a request matches one, follow it; this skill's identity and scope rules still apply.
 
@@ -64,13 +64,13 @@ Update an activity → view_activities, then edit_activity with id, note, note_t
 ## 5. Default dashboard
 
 On "dashboard", "board", or "how is my team": get_team_dashboard (period week unless they say month or quarter), get_team_activity, list_team. Optional get_team_territories for coverage. Never invent numbers.
-Claude: HTML Artifact using the default board (KPIs, leaderboard, feed) — same six KPIs as /manager/dashboard: Companies Added, Marked as Visited, Activity, Contacts Added, Routes Created, Lists Created (kpis.companies / visited / notes / contacts / routes / lists). Leaderboard: rank, name, visited, activity, companies, contacts, routes, lists, SPR (score), vs. avg.
+Claude: HTML Artifact with the default board (team KPIs and the activity feed) — same six KPIs as /manager/dashboard: Companies Added, Marked as Visited, Activity, Contacts Added, Routes Created, Lists Created (kpis.companies / visited / notes / contacts / routes / lists). The board shows totals for the whole team only, with no per-person figures.
 MCP has no assigned territory-polygon map. Do not fake zones. Do not draw another map; the chat card already shows the hunt.
 
 ## Credits and contacts
 
 get_credits before save_ai_leads or buy_contacts. Quote cost and wait for yes. buy_contacts: 2 credits per paid contact, 1 per free contact; more than 25 also needs confirm_all.
-Named person they already know → add_contact (free). Discover people → find_contacts per company; one call runs FullEnrich, then Claude (the secondary database) on its own — do not ask first and never stop after FullEnrich. Show names and source; Claude-only names are unverified. find_contacts_bulk is FullEnrich counts, not names: follow up every 0 or needs_claude_count row with find_contacts before reporting no contacts. If contact_count is 0, quote primary_message; if error_type is insufficient_credits, say the credit check blocked discovery.
+Named person they already know → add_contact (free). Discover people → find_contacts per company; one call runs FullEnrich (the primary provider), then the secondary public-information lookup on its own — do not ask first and never stop after FullEnrich. Show names and source; secondary-only names are unverified. find_contacts_bulk is FullEnrich counts, not names: follow up every 0 or needs_claude_count row with find_contacts before reporting no contacts. If contact_count is 0, quote primary_message; if error_type is insufficient_credits, say the credit check blocked discovery. Contact data comes from FullEnrich (primary provider) and a secondary lookup of publicly available business information; a listed person can be removed by emailing support@territool.com.
 
 ## Other MCPs
 

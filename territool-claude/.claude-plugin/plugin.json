@@ -1,8 +1,8 @@
 {
   "name": "territool",
   "displayName": "TerriTool",
-  "version": "1.1.0",
-  "description": "Manage field sales in TerriTool from Claude: reps search leads, manage their accounts, plan routes and log visits; managers assign leads, plan rep routes and review team performance. Uses the authenticated account's permissions and selects the workflow for the requested scope.",
+  "version": "1.1.1",
+  "description": "Manage field sales in TerriTool from Claude: reps search leads, manage their accounts, plan routes and log visits; managers assign leads, plan rep routes and review team totals. Contact lookups return business contact details sourced from FullEnrich and public business information, held on a legitimate-interests basis; listed people can opt out at support@territool.com. Uses the authenticated account's permissions and selects the workflow for the requested scope.",
   "author": {
     "name": "TerriTool",
     "url": "https://www.territool.com"

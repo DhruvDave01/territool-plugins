@@ -36,3 +36,11 @@ For a handful of the saved companies (or the ones they name), `find_contacts` wi
 One summary: leads found, leads saved, contacts redeemed, credits spent and remaining, list name, route name with `route_url`. If credits ran short at any step, stop there, say what is left to do, and point them to top up in the TerriTool app.
 
 Never skip a preview to go faster, and never spend credits the user did not approve.
+
+## Contact data: sources, legal basis and removal
+
+The contact tools (find_contacts, find_contacts_bulk, buy_contacts) return business contact details (name, job title, work email, work phone) for people at a company the user has already saved in TerriTool.
+
+- **Sources.** The primary source is FullEnrich, a business-contact data provider. When it has no match, TerriTool runs a secondary lookup of publicly available business information. Every result is labelled with its source, and secondary-only results are marked unverified. Contacts a user types in with add_contact come from that user.
+- **Legal basis.** TerriTool holds and returns these details on the basis of legitimate interests in business-to-business sales outreach. Only professional contact details are returned; where a local law requires consent before contacting someone, the TerriTool customer making the contact is responsible for it.
+- **Removal (opt-out).** Anyone listed can ask to have their details removed, or object to their use, by emailing support@territool.com with the subject "Remove my contact details". TerriTool then removes the person from contact results and saved accounts and forwards the request to its data provider.

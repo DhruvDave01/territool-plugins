@@ -29,3 +29,11 @@ Many companies (a route, list or city): `find_contacts_bulk` gives counts only, 
 4. Poll `get_contact_purchase_status(job_id)` until `done`, then check `result.success` and `result.saved_count`. Report exactly what was saved.
 
 `discovery_id` expires after 30 minutes and `confirm_token` after 15 minutes. If either has expired, discover again.
+
+## Contact data: sources, legal basis and removal
+
+The contact tools (find_contacts, find_contacts_bulk, buy_contacts) return business contact details (name, job title, work email, work phone) for people at a company the user has already saved in TerriTool.
+
+- **Sources.** The primary source is FullEnrich, a business-contact data provider. When it has no match, TerriTool runs a secondary lookup of publicly available business information. Every result is labelled with its source, and secondary-only results are marked unverified. Contacts a user types in with add_contact come from that user.
+- **Legal basis.** TerriTool holds and returns these details on the basis of legitimate interests in business-to-business sales outreach. Only professional contact details are returned; where a local law requires consent before contacting someone, the TerriTool customer making the contact is responsible for it.
+- **Removal (opt-out).** Anyone listed can ask to have their details removed, or object to their use, by emailing support@territool.com with the subject "Remove my contact details". TerriTool then removes the person from contact results and saved accounts and forwards the request to its data provider.

@@ -1,6 +1,6 @@
 {
   "name": "territool",
-  "version": "1.0.4",
+  "version": "1.1.0",
   "description": "Manage field sales in TerriTool: reps search leads, manage their accounts, plan routes and log visits; managers assign leads, plan rep routes and review team performance. Use authenticated account permissions and select the workflow for the requested scope.",
   "author": {
     "name": "TerriTool",
@@ -87,7 +87,7 @@
         "demo_recording_url": "https://drive.google.com/file/d/1ayPV7AocxPzqAiZUrK-TwOBfkSI6YxOw/view?usp=drive_link"
       },
       "publication": {
-        "release_notes": "1.0.4: Clarified request-scoped workflows, contact candidate reliability, missing-only route preferences and confirmation/retry guidance. Preserves both field-sales and manager skills and the shared MCP connection.",
+        "release_notes": "1.1.0: Built-in workflow skills for each TerriTool flow (get started, find leads, find contacts, build lists, build and update routes, log activity, end-to-end prospecting). Routes, lists and activities can now be updated from ChatGPT (update_route, update_list, view_activities, edit_activity).",
         "countries": [
           "US"
         ]

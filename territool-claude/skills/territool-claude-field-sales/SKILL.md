@@ -7,6 +7,8 @@ description: "Manage one field sales rep’s own accounts, lead searches, routes
 
 This skill belongs to the unified TerriTool plugin. For the authenticated user's own book, leads, route and visits, use the field-sales skill. For team rosters, assigning leads to reps, routes for a selected rep and team performance, use the managers skill. Apply only the selected workflow's identity rules. If the target scope is unclear, ask whether the task is for the user's own book or their team before making scoped tool calls. A request for team work never grants manager permissions. Only the managers skill resolves reps, through list_team; respect server access restrictions. If manager tools are unavailable or access is denied, explain the limitation and offer the user's own-book workflow. Never guess a salesperson ID or switch scopes to bypass a denial. Do not create duplicate lead searches or repeat writes when switching workflows.
 
+Step-by-step workflow skills ship in this plugin: territool-get-started (first run, plan and credits), territool-find-leads, territool-find-contacts, territool-build-list, territool-build-route, territool-log-activity and territool-prospect (all of them in one flow). When a request matches one, follow it; this skill's identity and scope rules still apply.
+
 # TerriTool field sales skill
 
 Use the connected tool catalog and authenticated permissions. If a tool or argument is missing, explain the mismatch and ask the user to reconnect TerriTool; continue supported tasks. Never bypass access controls.
@@ -36,7 +38,7 @@ US city+state (Las Vegas, NV) or ZIP. CA = California, not Canada. State-only (M
 find_ai_leads with territories and sell_description. Omit radius_miles. It returns company_list in that call.
 If you already have a search_id: in_progress true → resume_ai_lead_search; otherwise → get_ai_lead_search to show it again.
 One hunt at a time. Do not start a second find_ai_leads unless they change city or business type — an unsaved first hunt is deleted and cannot be saved.
-Never add_company for AI hunt hits.
+Never add_company for AI hunt hits. The chat already shows the map for find leads, and List View / Map View for a route or a list. Do not draw another map, artifact, or canvas, and do not open a new tab or window.
 
 ## Save and credits
 
@@ -52,7 +54,9 @@ Route a saved list → create_route_from_list (not search_companies + create_rou
 create_list: ask for a list name; if they skip, generate one.
 Next stop → next_waypoint / get_active_route.
 They say they were there → mark_visited with company_id and route_id (take route_id from get_active_route).
-Log Meeting/Call/Visit/Reminder/Appointment → add_activity (company_id, note, note_type, date). Past activities → view_activities. Fix one → edit_activity.
+Log Meeting/Call/Visit/Reminder/Appointment → add_activity (company_id, note, note_type, date). Past activities → view_activities. To change one → view_activities first, then edit_activity with that id plus note, note_type, date, and time.
+Update a route → view_route first, then update_route with that route_id plus add_company_ids and/or remove_company_ids (comma-separated saved company ids). Optional new_name, start_company_id, end_company_id, or company_order (the full stop order; skips re-optimizing). It republishes and returns route_url. More than 15 stops warns but still saves.
+Update a list → view_list first, then update_list with that list_id plus add_company_ids and/or remove_company_ids, or new_name to rename it. Only saved companies can be added; removing never deletes a company.
 
 ## Contacts
 

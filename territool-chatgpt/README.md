@@ -1,6 +1,6 @@
 # TerriTool
 
-One plugin for individual field sales reps and managers. Version 1.0.4.
+One plugin for individual field sales reps and managers. Version 1.1.0.
 
 Use the field-sales skill for your own accounts, leads, routes and visits. Use the managers skill for team assignments, rep routes and performance. The authenticated TerriTool account and server permissions determine access; installing both skills does not grant a manager role.
 

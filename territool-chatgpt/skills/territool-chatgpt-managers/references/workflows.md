@@ -42,6 +42,8 @@ After approval: one `save_ai_leads` preview per rep (`search_id`, that `salesper
 
 Use saved company IDs; never unsaved pins. One owner per route; pass that `salesperson_id`. If the leads came from `recommend_lead_distribution`, start from `suggested_route_groups`. Collect start, end, and name once; if skipped, omit endpoints and generate a name. `create_route` publishes and activates. Keep one route to 15 stops or fewer unless the manager asks for more; one call per route, and check `view_routes` before retrying a timed-out create. Return route name, stop count, and `route_url`. Appointment windows and breaks are not enforced.
 
+To change an existing route, `view_route` then `update_route` with that rep's `salesperson_id` plus `add_company_ids` / `remove_company_ids` (or `company_order`, `new_name`). To change a list, `view_list` then `update_list` with `add_company_ids` / `remove_company_ids` or `new_name`. To change an activity, `view_activities` then `edit_activity`.
+
 # Default manager dashboard
 
 `get_team_dashboard` (week unless they say month or quarter), `get_team_activity`, `list_team`. Never invent numbers.

@@ -18,7 +18,7 @@ Use `find_ai_leads` for new businesses and `search_companies` for saved accounts
 
 A manager may hunt without salesperson_id while evaluating distribution. `owner_user_id` is search storage; `assignment_target` is the future save destination. Never imply results are already assigned. Resume only while in_progress is true. To redisplay a completed search use get_ai_lead_search. Never use add_company to save AI hunt results.
 
-Show businesses, addresses, websites, ratings and sources. Missing fields are unknown. Deduplicate by place ID, or exact address plus business identity. Plot company_list or geojson in an Artifact when a map helps.
+Show businesses, addresses, websites, ratings and sources. Missing fields are unknown. Deduplicate by place ID, or exact address plus business identity. The chat already shows that map. Do not draw another map, artifact, or canvas, and do not open a new tab or window.
 
 ## Optional Claude in Chrome research
 
@@ -41,6 +41,8 @@ After approval: one `save_ai_leads` preview per rep (`search_id`, that `salesper
 # Build each rep's route
 
 Use saved company IDs; never unsaved pins. One owner per route; pass that `salesperson_id`. If the leads came from `recommend_lead_distribution`, start from `suggested_route_groups`. Collect start, end, and name once; if skipped, omit endpoints and generate a name. `create_route` publishes and activates. Return route name, stop count, and `route_url`. Appointment windows and breaks are not enforced.
+
+To change an existing route, `view_route` then `update_route` with that rep's `salesperson_id` plus `add_company_ids` / `remove_company_ids` (or `company_order`, `new_name`). To change a list, `view_list` then `update_list` with `add_company_ids` / `remove_company_ids` or `new_name`. To change an activity, `view_activities` then `edit_activity`.
 
 # Default manager dashboard
 

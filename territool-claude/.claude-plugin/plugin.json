@@ -8,7 +8,8 @@
     "url": "https://www.territool.com"
   },
   "homepage": "https://app.territool.com/claude-plugin/",
-  "repository": "https://github.com/DhruvDave01/territool-plugins",
+  // "repository": "https://github.com/DhruvDave01/territool-plugins",
+  "repository": "https://github.com/ajterritool/territool-claude-plugin",
   "license": "LicenseRef-TerriTool-Terms",
   "documentationUrl": "https://app.territool.com/claude-plugin/",
   "supportUrl": "https://www.territool.com/faq",
